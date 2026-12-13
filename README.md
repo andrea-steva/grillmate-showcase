@@ -15,7 +15,7 @@
 
 GrillMate is a **native iOS logbook for barbecue**: record every cooking session, keep track of your grills and smokers, save the recipes you want to make again, see how you cook through **stats and charts**, and keep everything in sync across your devices with **iCloud**. It's built with **SwiftUI for iOS 26**, runs on **iPhone and iPad** and comes in **light and dark mode**.
 
-The goal is to **use every iOS feature Apple offers** where it fits a barbecue logbook: SwiftUI and Swift Charts, Core Data with CloudKit, **WidgetKit** Home Screen and Lock Screen widgets, **Control Center controls**, Home Screen quick actions, alternate app icons, **local notifications** and **on-device Apple Intelligence** (Foundation Models) today, and Live Activities, the Dynamic Island and AlarmKit next.
+The goal is to **use every iOS feature Apple offers** where it fits a barbecue logbook: SwiftUI and Swift Charts, Core Data with CloudKit, **WidgetKit** Home Screen and Lock Screen widgets, **Control Center controls**, Home Screen quick actions, alternate app icons, **local notifications** and **on-device Apple Intelligence** (Foundation Models), **Live Activities and the Dynamic Island** today, and AlarmKit next.
 
 A personal project by **Andrea Stevanato**, designed, built and tested end to end. The app's source code is private: this README shows what the app does and explains how it's built.
 
@@ -48,9 +48,9 @@ Website: [grillmate.pages.dev](https://grillmate.pages.dev/)
 
 | | |
 |---|---|
-| **What** | A complete iOS app: five tabs, add/edit forms with photos, charts, theming, **iCloud sync**, data export and import, **iPad** layouts, **Home Screen and Lock Screen widgets**, **Control Center controls**, **Home Screen quick actions**, weekly **reminders** with seasonal messages written by **on-device AI**, **iPhone Duo** support, onboarding, English and Italian |
+| **What** | A complete iOS app: five tabs, add/edit forms with photos, charts, theming, **iCloud sync**, data export and import, **iPad** layouts, **Home Screen and Lock Screen widgets**, a **Live Activity** with the **Dynamic Island**, **Control Center controls**, **Home Screen quick actions**, weekly **reminders** with seasonal messages written by **on-device AI**, **iPhone Duo** support, onboarding, English and Italian |
 | **Architecture** | **Modular**: one Swift package per feature plus shared core and UI packages, **MVVM** with repositories and **dependency injection** |
-| **Modern Apple stack** | **Swift 6** strict concurrency, **SwiftUI**, Observation, **Swift Charts**, **WidgetKit**, **Core Data with CloudKit**, **Foundation Models**, **UserNotifications**, **Swift Testing** |
+| **Modern Apple stack** | **Swift 6** strict concurrency, **SwiftUI**, Observation, **Swift Charts**, **WidgetKit and ActivityKit**, **Core Data with CloudKit**, **Foundation Models**, **UserNotifications**, **Swift Testing** |
 | **Engineering practice** | Generated Xcode project, lint in the build, unit tests per package, **Maestro UI tests**, **Xcode Cloud** tests on every push, **fastlane** TestFlight uploads, Conventional Commits, gitflow and a changelog |
 <!-- showcase:glance:end -->
 
@@ -126,8 +126,8 @@ Every screenshot is taken from the app running on demo data, in **light and dark
 Log every session and follow it from **planned** to **completed**.
 
 <p align="center">
-  <img src="assets/screenshots/cookings.png" alt="Cookings list grouped by month (light)" width="200">
-  <img src="assets/screenshots/cookings-dark.png" alt="Cookings list grouped by month (dark)" width="200">
+  <img src="assets/screenshots/cookings.png" alt="Cookings list with the Live now card and the months below (light)" width="200">
+  <img src="assets/screenshots/cookings-dark.png" alt="Cookings list with the Live now card and the months below (dark)" width="200">
   <img src="assets/screenshots/cooking-detail.png" alt="Cooking detail with a stretchy photo header (light)" width="200">
   <img src="assets/screenshots/cooking-detail-dark.png" alt="Cooking detail with a stretchy photo header (dark)" width="200">
 </p>
@@ -136,6 +136,8 @@ Log every session and follow it from **planned** to **completed**.
 - Start and end time, **target, reached and ambient temperatures**, notes
 - Up to **3 photos** per cook, from the camera or the photo library, with the **cover photo** of your choice
 - Rate a cook from **1 to 5 stars**, in any status
+- Cooks in progress sit at the top in a **Live now** section: a card with the **elapsed time**, the start, the target temperature and an **End Cook** button, also in the cook's detail
+- The **+** button asks whether to **log or plan** a cook or **start it now**, and a **haptic** marks the start and the end of a cook
 - A list **grouped by month**, with photo banners, a status badge, **swipe to complete** and a **filter by protein**
 - Turning on the end date marks a cook as completed automatically
 
@@ -181,7 +183,7 @@ See how you cook, with **Swift Charts**.
 - Charts follow the **accent color** chosen in Settings (last two: the Ocean theme)
 
 ### 🔲 Widgets
-Your cook at a glance, on the **Home Screen** and the **Lock Screen**.
+Your cook at a glance, on the **Home Screen**, the **Lock Screen** and the **Dynamic Island**.
 
 <p align="center">
   <img src="assets/screenshots/widget-now-cooking.png" alt="Now cooking widget with a live elapsed timer (light)" width="180">
@@ -192,6 +194,7 @@ Your cook at a glance, on the **Home Screen** and the **Lock Screen**.
 
 - **Now cooking** (small, and rectangular on the Lock Screen): the cook in progress with a **live elapsed timer** and its target temperature, otherwise the next planned cook, otherwise a "Fire it up" shortcut
 - **Grill stats** (small, and circular on the Lock Screen): this month's **cookings and grill time**
+- **Live Activity** for every cook in progress, on the **Lock Screen** and in the **Dynamic Island** (compact, expanded and minimal), with the elapsed time, the target temperature and an **End Cook** button; a **bar above the tabs** shows the same cook in every tab except Cookings
 - **Controls** for **Control Center**, the Lock Screen and the **Action button**: **New cooking** and **New recipe** open the add form straight away
 - The widgets use the app's **accent color**, **open the right screen** when tapped, support the tinted and clear Home Screen styles, and come in English and Italian
 
@@ -377,7 +380,6 @@ An excerpt of that flow:
 <!-- showcase:next:start -->
 ## 🔭 What's next
 
-- Live Activity and Dynamic Island for the cook in progress
 - Cook alarms
 - AI-assisted cooking features
 - Crash reporting and analytics
