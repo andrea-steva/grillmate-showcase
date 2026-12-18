@@ -37,7 +37,7 @@ Website: [grillmate.pages.dev](https://grillmate.pages.dev/)
 - [🧱 Architecture](#-architecture)
 - [✨ Features](#-features)
   - [🍖 Cookings](#-cookings) · [🔥 Devices](#-devices) · [📖 Recipes](#-recipes) · [📊 Stats](#-stats)
-  - [🔲 Widgets](#-widgets) · [⚡ Quick actions](#-quick-actions) · [📱 iPad](#-ipad) · [📲 iPhone Duo](#-iphone-duo) · [🔄 iCloud sync](#-icloud-sync) · [🔔 Reminders](#-reminders) · [📤 Share your cooks](#-share-your-cooks) · [🔧 Settings and onboarding](#-settings-and-onboarding)
+  - [🔲 Widgets](#-widgets) · [⏳ Live Activity](#-live-activity) · [⚡ Quick actions](#-quick-actions) · [📱 iPad](#-ipad) · [📲 iPhone Duo](#-iphone-duo) · [🔄 iCloud sync](#-icloud-sync) · [🔔 Reminders](#-reminders) · [📤 Share your cooks](#-share-your-cooks) · [🔧 Settings and onboarding](#-settings-and-onboarding)
 - [💡 Technical highlights](#-technical-highlights)
 - [✅ Quality](#-quality)
 - [🔭 What's next](#-whats-next)
@@ -190,18 +190,41 @@ See how you cook, with **Swift Charts**.
 Your cook at a glance, on the **Home Screen**, the **Lock Screen** and the **Dynamic Island**.
 
 <p align="center">
-  <img src="assets/screenshots/widget-now-cooking.png" alt="Now cooking widget with a live elapsed timer (light)" width="180">
-  <img src="assets/screenshots/widget-now-cooking-dark.png" alt="Now cooking widget with a live elapsed timer (dark)" width="180">
-  <img src="assets/screenshots/widget-grill-stats.png" alt="Grill stats widget with this month's cookings and grill time (light)" width="180">
-  <img src="assets/screenshots/widget-grill-stats-dark.png" alt="Grill stats widget with this month's cookings and grill time (dark)" width="180">
+  <img src="assets/screenshots/widget-now-cooking.png" alt="Now cooking widget, small, with a live elapsed timer (light)" width="150">
+  <img src="assets/screenshots/widget-now-cooking-dark.png" alt="Now cooking widget, small, with a live elapsed timer (dark)" width="150">
+  <img src="assets/screenshots/widget-grill-stats.png" alt="Grill stats widget with this month's cookings and grill time (light)" width="150">
+  <img src="assets/screenshots/widget-grill-stats-dark.png" alt="Grill stats widget with this month's cookings and grill time (dark)" width="150">
+  <img src="assets/screenshots/widget-yearly-stats.png" alt="Yearly grill stats widget with the cookings and grill time of the last 12 months (light)" width="150">
+  <img src="assets/screenshots/widget-yearly-stats-dark.png" alt="Yearly grill stats widget with the cookings and grill time of the last 12 months (dark)" width="150">
+</p>
+<p align="center">
+  <img src="assets/screenshots/widget-now-cooking-medium.png" alt="Now cooking widget, medium, with the elapsed time and the End Cook button (light)" width="380">
+  <img src="assets/screenshots/widget-now-cooking-medium-dark.png" alt="Now cooking widget, medium, with the elapsed time and the End Cook button (dark)" width="380">
 </p>
 
 - **Now cooking** (small, **medium** and rectangular on the Lock Screen): the cook in progress with a **live elapsed timer** and its target temperature, otherwise the next planned cook, otherwise a "Fire it up" shortcut; the medium size looks like the Live Activity and has an **End Cook** button that completes the cook **without opening the app**
 - **Grill stats** (small, and circular on the Lock Screen): this month's **cookings and grill time**
 - **Yearly grill stats** (small): the cookings and the grill time of the **last 12 months**
-- **Live Activity** for every cook in progress, on the **Lock Screen** and in the **Dynamic Island** (compact, expanded and minimal), with the elapsed time, the target temperature and an **End Cook** button; a **bar above the tabs** shows the same cook in every tab except Cookings
+- A **Live Activity** for every cook in progress (see below), and a **bar above the tabs** that shows the same cook in every tab except Cookings
 - **Controls** for **Control Center**, the Lock Screen and the **Action button**: **New cooking** and **New recipe** open the add form straight away
 - The widgets use the app's **accent color**, **open the right screen** when tapped, support the tinted and clear Home Screen styles, and come in English, Italian and German
+
+### ⏳ Live Activity
+Follow a cook without opening the app: the timer is on the **Lock Screen** and in the **Dynamic Island** while the cook is in progress.
+
+<p align="center">
+  <img src="assets/screenshots/live-activity-lock-screen.png" alt="The Live Activity on the Lock Screen: Saturday brisket, Cooking now, the elapsed time and the End Cook button" width="260">
+</p>
+<p align="center">
+  <img src="assets/screenshots/live-activity-compact.png" alt="The compact Dynamic Island with the protein icon, a green in-progress dot and the elapsed time" width="360">
+  <img src="assets/screenshots/live-activity-expanded.png" alt="The expanded Dynamic Island with the protein, the title, the barbecue, the target temperature, the elapsed time and the End Cook button" width="360">
+</p>
+
+- It starts when a cook moves to **in progress** and ends when it's completed, deleted or planned again, also when the change comes from **iCloud** or an import
+- **Lock Screen**: the protein (or the app mark), a **Cooking now** badge, the title with the barbecue and target temperature, the **elapsed time** drawn by the system and an **End Cook** button
+- **Dynamic Island**: compact (the protein icon with a green dot and the timer), minimal (just the time) and expanded (touch and hold) with the same details and the **End Cook** button
+- **End Cook** completes the cook **without opening the app**, and a tap anywhere else opens the cookings list
+- Several cooks in progress have **one Live Activity each**
 
 ### ⚡ Quick actions
 Long-press the app icon to jump straight into the app.
