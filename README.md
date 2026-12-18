@@ -48,7 +48,7 @@ Website: [grillmate.pages.dev](https://grillmate.pages.dev/)
 
 | | |
 |---|---|
-| **What** | A complete iOS app: five tabs, add/edit forms with photos, charts, theming, **iCloud sync**, data export and import, **iPad** layouts, **Home Screen and Lock Screen widgets**, a **Live Activity** with the **Dynamic Island**, **Control Center controls**, **Home Screen quick actions**, weekly **reminders** with seasonal messages written by **on-device AI**, **iPhone Duo** support, onboarding, English and Italian |
+| **What** | A complete iOS app: five tabs, add/edit forms with photos, charts, theming, **iCloud sync**, data export and import, **iPad** layouts, **Home Screen and Lock Screen widgets**, a **Live Activity** with the **Dynamic Island**, **Control Center controls**, **Home Screen quick actions**, weekly **reminders** with seasonal messages written by **on-device AI**, **iPhone Duo** support, onboarding, English, Italian and German |
 | **Architecture** | **Modular**: one Swift package per feature plus shared core and UI packages, **MVVM** with repositories and **dependency injection** |
 | **Modern Apple stack** | **Swift 6** strict concurrency, **SwiftUI**, Observation, **Swift Charts**, **WidgetKit and ActivityKit**, **Core Data with CloudKit**, **Foundation Models**, **UserNotifications**, **Swift Testing** |
 | **Engineering practice** | Generated Xcode project, lint in the build, unit tests per package, **Maestro UI tests**, **Xcode Cloud** tests on every push, **fastlane** TestFlight uploads, Conventional Commits, gitflow and a changelog |
@@ -72,7 +72,7 @@ Website: [grillmate.pages.dev](https://grillmate.pages.dev/)
 | Tests | **Swift Testing** for unit tests, [Maestro](https://maestro.dev) for UI integration tests |
 | Continuous integration | [Xcode Cloud](https://developer.apple.com/xcode-cloud/): every push to `develop` runs the unit tests of all packages |
 | Release automation | [fastlane](https://fastlane.tools): tests, TestFlight uploads and the App Store listing |
-| Localization | String catalogs (`.xcstrings`), English and Italian |
+| Localization | String catalogs (`.xcstrings`), English, Italian and German |
 
 Factory is the only third-party runtime dependency.
 <!-- showcase:stack:end -->
@@ -133,24 +133,28 @@ Log every session and follow it from **planned** to **completed**.
 </p>
 
 - Title, barbecue, **status** (planned, in progress, completed), proteins and technique
+- The status changes only with **explicit actions**: **Start Cook** from a planned cook's detail or a swipe, **End Cook**, and **Resume Cook** to put a completed cook back in progress
 - Start and end time, **target, reached and ambient temperatures**, notes
+- How many **people you served** and the **total cost** of the cook, with the currency of your region
 - Up to **3 photos** per cook, from the camera or the photo library, with the **cover photo** of your choice
 - Rate a cook from **1 to 5 stars**, in any status
 - Cooks in progress sit at the top in a **Live now** section: a card with the **elapsed time**, the start, the target temperature and an **End Cook** button, also in the cook's detail
-- The **+** button asks whether to **log or plan** a cook or **start it now**, and a **haptic** marks the start and the end of a cook
-- A list **grouped by month**, with photo banners, a status badge, **swipe to complete** and a **filter by protein**
-- Turning on the end date marks a cook as completed automatically
+- The **+** button asks whether to **plan** a cook, **log a past one** or **start it now**, and a **haptic** marks the start and the end of a cook
+- A list **grouped by month**, with photo banners, a status badge, **swipe to start or complete** and a **filter by protein**
 
 ### 🔥 Devices
-All your grills, smokers, kamados and planchas in one place.
+All your grills, smokers, kamados and planchas, and their **accessories**, in one place.
 
 <p align="center">
-  <img src="assets/screenshots/devices.png" alt="Devices list (light)" width="260">
-  <img src="assets/screenshots/devices-dark.png" alt="Devices list (dark)" width="260">
+  <img src="assets/screenshots/devices.png" alt="Devices list with the barbecue cards and the accessories (light)" width="260">
+  <img src="assets/screenshots/devices-dark.png" alt="Devices list with the barbecue cards and the accessories (dark)" width="260">
 </p>
 
 - **Manufacturer** picked from a long list of brands (or "Other"), plus model and description
-- Type, **fuel**, grilling area, burners, portability, purchase date and notes
+- Type, **fuel**, grilling area, burners, portability, **price**, purchase date and notes
+- A new **Accessories** section with **21 types** in five categories, from tongs and cast iron plates to thermometers, wood chips and covers, or a **Custom** one with its own name; each can have a brand, a description, a **price** and a purchase date
+- A **+** menu to add a device or an accessory, and cards with a band in the theme color and a row of stats
+- On **iPad** the list has two columns, barbecues on the left and accessories on the right, each scrolling on its own
 
 ### 📖 Recipes
 Save the recipes you want to make again.
@@ -192,11 +196,12 @@ Your cook at a glance, on the **Home Screen**, the **Lock Screen** and the **Dyn
   <img src="assets/screenshots/widget-grill-stats-dark.png" alt="Grill stats widget with this month's cookings and grill time (dark)" width="180">
 </p>
 
-- **Now cooking** (small, and rectangular on the Lock Screen): the cook in progress with a **live elapsed timer** and its target temperature, otherwise the next planned cook, otherwise a "Fire it up" shortcut
+- **Now cooking** (small, **medium** and rectangular on the Lock Screen): the cook in progress with a **live elapsed timer** and its target temperature, otherwise the next planned cook, otherwise a "Fire it up" shortcut; the medium size looks like the Live Activity and has an **End Cook** button that completes the cook **without opening the app**
 - **Grill stats** (small, and circular on the Lock Screen): this month's **cookings and grill time**
+- **Yearly grill stats** (small): the cookings and the grill time of the **last 12 months**
 - **Live Activity** for every cook in progress, on the **Lock Screen** and in the **Dynamic Island** (compact, expanded and minimal), with the elapsed time, the target temperature and an **End Cook** button; a **bar above the tabs** shows the same cook in every tab except Cookings
 - **Controls** for **Control Center**, the Lock Screen and the **Action button**: **New cooking** and **New recipe** open the add form straight away
-- The widgets use the app's **accent color**, **open the right screen** when tapped, support the tinted and clear Home Screen styles, and come in English and Italian
+- The widgets use the app's **accent color**, **open the right screen** when tapped, support the tinted and clear Home Screen styles, and come in English, Italian and German
 
 ### ⚡ Quick actions
 Long-press the app icon to jump straight into the app.
@@ -208,7 +213,7 @@ Long-press the app icon to jump straight into the app.
 
 - **New cooking**, **New recipe**, **Stats** and **Add device**, one tap from the Home Screen
 - The **cooking in progress**, or the next planned one, comes first and opens directly, so you can update a cook while it's on the grill
-- The menu is **dynamic**: it's refreshed every time you leave the app, so it always shows your current cook, in English or Italian
+- The menu is **dynamic**: it's refreshed every time you leave the app, so it always shows your current cook, in English, Italian or German
 
 ### 📱 iPad
 GrillMate runs on **iPad** in all four orientations, with the same features as on iPhone.
@@ -216,6 +221,10 @@ GrillMate runs on **iPad** in all four orientations, with the same features as o
 <p align="center">
   <img src="assets/screenshots/ipad-cookings.png" alt="Cookings on iPad, with the tabs in the top bar (light)" width="260">
   <img src="assets/screenshots/ipad-cookings-dark.png" alt="Cookings on iPad, with the tabs in the top bar (dark)" width="260">
+</p>
+<p align="center">
+  <img src="assets/screenshots/ipad-devices.png" alt="Devices on iPad, with the barbecues and the accessories in two columns (light)" width="260">
+  <img src="assets/screenshots/ipad-devices-dark.png" alt="Devices on iPad, with the barbecues and the accessories in two columns (dark)" width="260">
 </p>
 <p align="center">
   <img src="assets/screenshots/ipad-recipes.png" alt="Recipes on iPad (light)" width="260">
@@ -227,7 +236,7 @@ GrillMate runs on **iPad** in all four orientations, with the same features as o
 </p>
 
 - The **tabs move to the top bar**, and the content stays in a **readable column** instead of stretching across the screen
-- **Adaptive grids** for the Stats summary and the theme and app icon pickers
+- **Adaptive grids** for the Stats summary and the theme and app icon pickers, and a **two-column Devices list**
 - The onboarding tour opens as a **centered sheet**, and delete confirmations are **alerts** that point at the right card
 
 ### 📲 iPhone Duo
@@ -299,7 +308,7 @@ Turn a cook into a card for your Stories or feed.
 - A first-launch **onboarding tour** that can be replayed, now **eight pages**, including the Home Screen **widgets**, the weekly **reminders** and **sharing a cook**
 - Privacy policy, terms of use and release notes open **inside the app**, in a Safari sheet, in the app's language
 - Full-screen **photo viewer** with paging and pinch to zoom
-- **English and Italian**
+- **English, Italian and German**
 <!-- showcase:features:end -->
 
 <!-- showcase:highlights:start -->
@@ -336,13 +345,13 @@ Cards, form fields, photo galleries and the stretchy photo header live in `Grill
 A separate **development app variant** installs next to the release one, so testing never touches the real install. Two extra schemes launch the app on an **in-memory store** filled with realistic data (barbecues, recipes and a year of cookings dated relative to today). They're used for screenshots, demos, **UI tests** and manual testing, **never touch the real store**, and are compiled only in Debug. The development app also adds a **Debug overlay**, compiled only into it, that sends a test reminder on demand, written by the model or taken from the catalogue.
 
 ### 🌍 Localized per package
-Each package ships its **own string catalog** in English and Italian. A **custom SwiftLint rule** fails the build when a view in a package uses a bare string literal, which would be looked up in the app's catalog and never translated.
+Each package ships its **own string catalog** in English, Italian and German. A **custom SwiftLint rule** fails the build when a view in a package uses a bare string literal, which would be looked up in the app's catalog and never translated.
 <!-- showcase:highlights:end -->
 
 <!-- showcase:quality:start -->
 ## ✅ Quality
 
-- **Tests**: nearly **500 Swift Testing tests** across the app, core, UI and feature packages, including the reminder schedule across daylight saving and region calendars, overlapping reschedules, quick-action building, the widget snapshot, an export and import round trip, restoring iCloud sync after a reinstall, a check that the Core Data model stays CloudKit-compatible, a pin of the production CloudKit schema and decoding tests for legacy payloads.
+- **Tests**: over **750 Swift Testing tests** across the app, core, UI and feature packages, including the reminder schedule across daylight saving and region calendars, overlapping reschedules, quick-action building, the widget snapshot, an export and import round trip, restoring iCloud sync after a reinstall, a check that the Core Data model stays CloudKit-compatible, a pin of the production CloudKit schema and decoding tests for legacy payloads.
 - **UI tests**: black-box **Maestro** flows drive the real app on a simulator, starting from a clean install on the demo data, so every run is deterministic. They select views by **accessibility identifier**, defined in one place in the shared UI package, never by text, so they pass in English and Italian. One script builds the app, installs it and runs the flows with a JUnit report. See [UI tests with Maestro](#-ui-tests-with-maestro).
 - **Lint**: **SwiftLint runs before every build**, with rules such as no force unwrapping, implicit returns and closure length limits, plus custom project rules.
 - **Generated project**: the Xcode project and workspace are generated from a single **Tuist** manifest.
